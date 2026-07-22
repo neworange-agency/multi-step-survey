@@ -7,7 +7,26 @@ export const metadata: Metadata = content.survey.metadata;
 
 const steps = [
   { id: "adres", path: "adres", question: "Adresgegevens" },
+  {
+    id: "omgeving",
+    path: "omgeving",
+    question: "Parkeren & omgeving",
+    condition: {
+      field: "city",
+      values: ["Amsterdam", "Rotterdam", "Utrecht", "Den Haag"],
+    },
+  },
   { id: "budget", path: "budget", question: "Budget" },
+  {
+    id: "financiering",
+    path: "financiering",
+    question: "Financiering",
+    condition: {
+      field: "budget",
+      values: ["50000-100000", "> 100000"],
+    },
+  },
+  { id: "woning", path: "woning", question: "Woningdetails" },
   { id: "wensen", path: "wensen", question: "Uw wensen" },
   { id: "contact", path: "contact", question: "Contactgegevens" },
 ];

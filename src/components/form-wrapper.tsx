@@ -41,7 +41,7 @@ export function FormWrapper({ children }: { children: ReactNode }) {
 
   const onSubmit = methods.handleSubmit((data) => {
     updateFormData(data);
-    goToNext();
+    goToNext(data);
   });
 
   const handlePrevious = () => {
