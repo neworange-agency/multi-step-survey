@@ -1,6 +1,6 @@
 "use client";
 
-import { FormStepWrapper } from "@/components/form-step-wrapper";
+import { FormWrapper } from "@/components/form-wrapper";
 import { Select } from "@/components/select";
 import { budgetValidation } from "./validation";
 
@@ -14,7 +14,7 @@ const budgetOptions = [
 
 export default function Step2() {
   return (
-    <FormStepWrapper>
+    <FormWrapper>
       <h2 className="text-lg font-semibold text-zinc-900">Budget</h2>
       <Select
         name="budget"
@@ -23,6 +23,6 @@ export default function Step2() {
         options={budgetOptions}
         placeholder="Kies een budget..."
       />
-    </FormStepWrapper>
+    </FormWrapper>
   );
 }

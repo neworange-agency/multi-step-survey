@@ -10,7 +10,7 @@ import { Progress } from "@base-ui/react/progress";
 import { useFormSurvey } from "./form-provider";
 import clsx from "clsx";
 
-export function FormStepWrapper({ children }: { children: ReactNode }) {
+export function FormWrapper({ children }: { children: ReactNode }) {
   const {
     currentStepIndex,
     totalSteps,

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormStepWrapper } from "@/components/form-step-wrapper";
+import { FormWrapper } from "@/components/form-wrapper";
 import { Input } from "@/components/input";
 import { Checkbox } from "@/components/checkbox";
 import {
@@ -12,7 +12,7 @@ import {
 
 export default function Step4() {
   return (
-    <FormStepWrapper>
+    <FormWrapper>
       <h2 className="text-lg font-semibold text-zinc-900">Contactgegevens</h2>
       <Input
         name="name"
@@ -39,6 +39,6 @@ export default function Step4() {
         title="Ik ga akkoord met de algemene voorwaarden"
         validation={termsValidation}
       />
-    </FormStepWrapper>
+    </FormWrapper>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormStepWrapper } from "@/components/form-step-wrapper";
+import { FormWrapper } from "@/components/form-wrapper";
 import { CheckboxGroup } from "@/components/checkbox-group";
 import { Textarea } from "@/components/textarea";
 import { wishesValidation, remarksValidation } from "./validation";
@@ -16,7 +16,7 @@ const wensOptions = [
 
 export default function Step3() {
   return (
-    <FormStepWrapper>
+    <FormWrapper>
       <h2 className="text-lg font-semibold text-zinc-900">Uw wensen</h2>
       <CheckboxGroup
         name="wishes"
@@ -30,6 +30,6 @@ export default function Step3() {
         validation={remarksValidation}
         placeholder="Eventuele opmerkingen..."
       />
-    </FormStepWrapper>
+    </FormWrapper>
   );
 }

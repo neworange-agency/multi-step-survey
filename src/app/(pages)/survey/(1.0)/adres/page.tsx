@@ -1,6 +1,6 @@
 "use client";
 
-import { FormStepWrapper } from "@/components/form-step-wrapper";
+import { FormWrapper } from "@/components/form-wrapper";
 import { Input } from "@/components/input";
 import {
   addressValidation,
@@ -10,7 +10,7 @@ import {
 
 export default function Step1() {
   return (
-    <FormStepWrapper>
+    <FormWrapper>
       <h2 className="text-lg font-semibold text-zinc-900">Adresgegevens</h2>
       <Input
         name="address"
@@ -30,6 +30,6 @@ export default function Step1() {
         validation={cityValidation}
         placeholder="Amsterdam"
       />
-    </FormStepWrapper>
+    </FormWrapper>
   );
 }
