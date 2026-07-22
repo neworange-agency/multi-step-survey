@@ -9,10 +9,11 @@ import {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
-export type Step = { id: string; path: string };
+export type Step = { id: string; path: string; question: string };
 
 type FormContextType = {
   steps: Step[];
+  currentStep: Step | undefined;
   currentStepIndex: number;
   totalSteps: number;
   formData: Record<string, unknown>;
@@ -85,6 +86,7 @@ export function FormProvider({
     <FormContext.Provider
       value={{
         steps,
+        currentStep: steps[currentStepIndex],
         currentStepIndex,
         totalSteps: steps.length,
         formData,

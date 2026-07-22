@@ -13,7 +13,6 @@ import {
 export default function Step4() {
   return (
     <FormWrapper>
-      <h2 className="text-lg font-semibold text-zinc-900">Contactgegevens</h2>
       <Input
         name="name"
         title="Naam"

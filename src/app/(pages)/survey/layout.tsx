@@ -8,10 +8,10 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { id: "adres", path: "adres" },
-  { id: "budget", path: "budget" },
-  { id: "wensen", path: "wensen" },
-  { id: "contact", path: "contact" },
+  { id: "adres", path: "adres", question: "Adresgegevens" },
+  { id: "budget", path: "budget", question: "Budget" },
+  { id: "wensen", path: "wensen", question: "Uw wensen" },
+  { id: "contact", path: "contact", question: "Contactgegevens" },
 ];
 
 export default function SurveyLayout({

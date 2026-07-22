@@ -12,6 +12,7 @@ import clsx from "clsx";
 
 export function FormWrapper({ children }: { children: ReactNode }) {
   const {
+    currentStep,
     currentStepIndex,
     totalSteps,
     formData,
@@ -66,7 +67,14 @@ export function FormWrapper({ children }: { children: ReactNode }) {
           </Progress.Track>
         </Progress.Root>
 
-        {/* Form fields (children) */}
+        {/* Question title */}
+        {currentStep && (
+          <h2 className="text-lg font-semibold text-zinc-900">
+            {currentStep.question}
+          </h2>
+        )}
+
+        {/* Form fields */}
         <div className="flex flex-col gap-6">{children}</div>
 
         {/* Navigation buttons */}

@@ -11,7 +11,6 @@ import {
 export default function Step1() {
   return (
     <FormWrapper>
-      <h2 className="text-lg font-semibold text-zinc-900">Adresgegevens</h2>
       <Input
         name="address"
         title="Adres"

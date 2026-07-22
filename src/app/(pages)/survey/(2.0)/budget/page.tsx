@@ -15,7 +15,6 @@ const budgetOptions = [
 export default function Step2() {
   return (
     <FormWrapper>
-      <h2 className="text-lg font-semibold text-zinc-900">Budget</h2>
       <Select
         name="budget"
         title="Wat is uw budget?"

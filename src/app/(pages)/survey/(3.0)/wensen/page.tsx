@@ -17,7 +17,6 @@ const wensOptions = [
 export default function Step3() {
   return (
     <FormWrapper>
-      <h2 className="text-lg font-semibold text-zinc-900">Uw wensen</h2>
       <CheckboxGroup
         name="wishes"
         title="Wat wilt u laten doen? (kies minimaal 1)"
