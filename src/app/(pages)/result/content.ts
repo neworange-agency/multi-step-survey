@@ -139,7 +139,7 @@ export function generateTips(data: SurveyData): string[] {
       "Vraag altijd meerdere offertes aan en check of de aannemer is aangesloten bij een branchevereniging."
     );
     tips.push(
-      "Plan grote verbouwingen bij voorkeur in het voor- of najaar — aannemers zijn dan vaak beter beschikbaar."
+      "Plan grote aankopen bij voorkeur in het voor- of najaar — er is dan vaak meer aanbod op de woningmarkt."
     );
   }
 

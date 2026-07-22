@@ -1,6 +1,6 @@
 export const content = {
   home: {
-    title: "Woningverbouwing Survey",
+    title: "Woningkoop Survey",
     subtitle: "Vul de vragenlijst in en ontvang een vrijblijvende offerte",
     cta: "Start de survey",
   },

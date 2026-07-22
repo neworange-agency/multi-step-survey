@@ -24,7 +24,7 @@ export default function StepFinanciering() {
     <FormWrapper>
       <Select
         name="financingMethod"
-        title="Hoe wilt u de verbouwing financieren?"
+        title="Hoe wilt u de aankoop financieren?"
         validation={financingMethodValidation}
         options={financingOptions}
         placeholder="Kies een methode..."
