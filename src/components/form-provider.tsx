@@ -4,7 +4,6 @@ import {
   createContext,
   useContext,
   useCallback,
-  useEffect,
   useState,
   type ReactNode,
 } from "react";
@@ -57,13 +56,8 @@ export function FormProvider({
     pathname.endsWith(`/${s.path}`)
   );
 
-  const [formData, setFormData] = useState<Record<string, unknown>>({});
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    setFormData(loadFromStorage());
-    setIsLoaded(true);
-  }, []);
+  const [formData, setFormData] = useState(loadFromStorage);
+  const isLoaded = true;
 
   const updateFormData = useCallback((data: Record<string, unknown>) => {
     setFormData((prev) => {
