@@ -80,9 +80,9 @@ export function CheckboxGroup({
                 >
                   <Checkbox.Root
                     value={opt.value}
-                    className="flex size-4 shrink-0 items-center justify-center rounded border border-zinc-300 bg-white text-white data-[checked]:border-blue-600 data-[checked]:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+                    className="flex size-4 shrink-0 items-center justify-center rounded border border-zinc-300 bg-white text-white data-checked:border-blue-600 data-checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
                   >
-                    <Checkbox.Indicator className="flex data-[unchecked]:hidden">
+                    <Checkbox.Indicator className="flex data-unchecked:hidden">
                       <CheckIcon />
                     </Checkbox.Indicator>
                   </Checkbox.Root>
