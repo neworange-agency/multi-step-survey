@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { FormProvider } from "@/components/form-provider";
+import { content } from "@/content";
 
-export const metadata: Metadata = {
-  title: "Survey — Multi-Step Survey",
-  description: "Vul de vragenlijst in en ontvang een vrijblijvende offerte.",
-};
+export const metadata: Metadata = content.survey.metadata;
 
 const steps = [
   { id: "adres", path: "adres", question: "Adresgegevens" },

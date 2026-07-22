@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
+import { content } from "@/content";
 
-export const metadata: Metadata = {
-  title: "Bedankt — Multi-Step Survey",
-  description: "Uw aanvraag is ontvangen.",
-};
+export const metadata: Metadata = content.result.metadata;
 
 export default function ResultLayout({
   children,

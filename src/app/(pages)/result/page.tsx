@@ -5,6 +5,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { Accordion } from "@base-ui/react/accordion";
 import { generateInsight, generateActionPlan, generateTips } from "./content";
+import { content } from "@/content";
 
 const STORAGE_KEY = "multi-step-survey-data";
 
@@ -57,6 +58,12 @@ function ChevronIcon(props: React.ComponentProps<"svg">) {
   );
 }
 
+const badgeIcons = [
+  <path key="0" strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />,
+  <path key="1" strokeLinecap="round" strokeLinejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.841m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />,
+  <path key="2" strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />,
+];
+
 export default function ResultPage() {
   const [data, setData] = useState(loadData);
 
@@ -69,60 +76,47 @@ export default function ResultPage() {
   const actions = data ? generateActionPlan(data) : [];
   const tips = data ? generateTips(data) : [];
 
+  const sectionTitles = content.result.sections;
   const sections = [
     {
-      title: "Klaar voor de toekomst?",
+      title: sectionTitles[0],
       content: <p className="text-sm leading-relaxed text-zinc-700">{insight}</p>,
     },
     {
-      title: "Begin vandaag!",
+      title: sectionTitles[1],
       content: <ResultList items={actions} numbered />,
     },
     {
-      title: "Tips & Info",
+      title: sectionTitles[2],
       content: <ResultList items={tips} />,
     },
   ];
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-zinc-50">
-      {/* Logo */}
       <div className="w-full bg-white py-6 text-center">
         <Image src="/logo.svg" alt="Logo" width={160} height={40} className="mx-auto h-10" />
       </div>
 
-      {/* Hero banner */}
       <div className="w-full bg-linear-to-br from-blue-600 to-blue-700 px-4 py-12 text-center text-white">
         <h1 className="text-2xl font-bold md:text-3xl">
-          Jouw persoonlijke resultaten
+          {content.result.heroTitle}
         </h1>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-blue-100">
-          We hebben je antwoorden geanalyseerd. Hieronder vind je de
-          belangrijkste inzichten en een concreet plan voor je woontoekomst.
+          {content.result.heroSubtitle}
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-sm text-blue-100">
-          <span className="flex items-center gap-1.5">
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            Toekomst inzichten
-          </span>
-          <span className="flex items-center gap-1.5">
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.841m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
-            </svg>
-            Actieplan beschikbaar
-          </span>
-          <span className="flex items-center gap-1.5">
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-            </svg>
-            Extra tips & info
-          </span>
+          {content.result.badges.map((badge, i) => (
+            <span key={badge} className="flex items-center gap-1.5">
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                {badgeIcons[i]}
+              </svg>
+              {badge}
+            </span>
+          ))}
         </div>
       </div>
 
-      {/* Accordion sections */}
       <div className="w-full max-w-2xl px-4 py-10">
         {data ? (
           <Accordion.Root
@@ -156,12 +150,12 @@ export default function ResultPage() {
           </Accordion.Root>
         ) : (
           <div className="text-center text-zinc-500">
-            <p>Geen resultaten gevonden.</p>
+            <p>{content.result.empty}</p>
             <Link
               href="/survey/adres"
               className="mt-4 inline-block text-sm font-medium text-blue-600 hover:text-blue-700"
             >
-              Vul de survey in
+              {content.result.emptyCta}
             </Link>
           </div>
         )}
@@ -171,13 +165,13 @@ export default function ResultPage() {
             onClick={handleReset}
             className="text-sm text-zinc-500 underline hover:text-zinc-700"
           >
-            Opnieuw beginnen
+            {content.result.resetButton}
           </button>
           <Link
             href="/"
             className="text-sm font-medium text-blue-600 hover:text-blue-700"
           >
-            Terug naar home
+            {content.result.homeLink}
           </Link>
         </div>
       </div>

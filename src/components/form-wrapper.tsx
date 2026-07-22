@@ -8,6 +8,7 @@ import {
 } from "react-hook-form";
 import { Progress } from "@base-ui/react/progress";
 import { useFormSurvey } from "./form-provider";
+import { content } from "@/content";
 import clsx from "clsx";
 
 export function FormWrapper({ children }: { children: ReactNode }) {
@@ -44,7 +45,6 @@ export function FormWrapper({ children }: { children: ReactNode }) {
   });
 
   const handlePrevious = () => {
-    // Save current data without validation
     const currentValues = methods.getValues();
     updateFormData(currentValues);
     goToPrevious();
@@ -53,13 +53,12 @@ export function FormWrapper({ children }: { children: ReactNode }) {
   return (
     <HookFormProvider {...methods}>
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-8">
-        {/* Progress bar */}
         <Progress.Root
           value={progress}
           className="grid grid-cols-2 gap-y-2"
         >
           <Progress.Label className="text-sm text-zinc-500">
-            Stap {currentStepIndex + 1} van {totalSteps}
+            {content.survey.stepLabel(currentStepIndex + 1, totalSteps)}
           </Progress.Label>
           <Progress.Value className="text-right text-sm text-zinc-500" />
           <Progress.Track className="col-span-2 h-2 overflow-hidden rounded-full bg-zinc-200">
@@ -67,17 +66,14 @@ export function FormWrapper({ children }: { children: ReactNode }) {
           </Progress.Track>
         </Progress.Root>
 
-        {/* Question title */}
         {currentStep && (
           <h2 className="text-lg font-semibold text-zinc-900">
             {currentStep.question}
           </h2>
         )}
 
-        {/* Form fields */}
         <div className="flex flex-col gap-6">{children}</div>
 
-        {/* Navigation buttons */}
         <div className="flex justify-between pt-4">
           <button
             type="button"
@@ -87,13 +83,13 @@ export function FormWrapper({ children }: { children: ReactNode }) {
               isFirstStep && "invisible"
             )}
           >
-            Vorige
+            {content.survey.prevButton}
           </button>
           <button
             type="submit"
             className="rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
           >
-            {isLastStep ? "Versturen" : "Volgende"}
+            {isLastStep ? content.survey.submitButton : content.survey.nextButton}
           </button>
         </div>
       </form>
