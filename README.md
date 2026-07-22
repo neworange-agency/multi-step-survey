@@ -19,14 +19,14 @@ Proof of concept for NVM to explore a guided survey experience that adapts to us
 # Install dependencies
 npm install
 
-# Start dev server (runs on port 3002)
+# Start dev server (runs on port 3000)
 npm run dev
 
 # Build for production
 npm run build
 npm start
 
-Open http://localhost:3002 to start the survey.
+Open http://localhost:3000 to start the survey.
 
 Trigger conditional steps
 Enter "Amsterdam", "Rotterdam", "Utrecht", or "Den Haag" as city → unlocks "Parkeren & omgeving"
