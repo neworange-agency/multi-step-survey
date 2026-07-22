@@ -15,16 +15,15 @@ Multistep survey engine built with Next.js 16, Base UI, and React Hook Form. Use
 Proof of concept for NVM to explore a guided survey experience that adapts to user input. The goal is to validate the multi-step flow with conditional branching and personalized output before building it into a production application.
 
 # Getting started
-
-install dependencies
-npm install
+ - install dependencies
+ - npm install
 
 # Start dev server (runs on port 3000)
 npm run dev
 
 # Build for production
-npm run build
-npm start
+ - npm run build
+ - npm start
 
 Open http://localhost:3000 to start the survey.
 
