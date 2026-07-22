@@ -8,7 +8,7 @@ Multistep survey engine built with Next.js 16, Base UI, and React Hook Form. Use
  - All form components built on @base-ui/react (Input, Select, Checkbox, CheckboxGroup, Progress, Accordion)
  - Form state persisted to localStorage across steps and page refreshes
  - Personalized result page with dynamic content generation based on survey answers
- - All user-facing text externalized to a central content file — no hardcoded strings in components
+ - All user-facing text externalized to a central content file & question-specific content — no hardcoded strings in components
 
 # Motivation
 
