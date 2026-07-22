@@ -16,7 +16,7 @@ Proof of concept for NVM to explore a guided survey experience that adapts to us
 
 # Getting started
 
-# Install dependencies
+install dependencies
 npm install
 
 # Start dev server (runs on port 3000)
