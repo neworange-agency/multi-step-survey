@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { FormProvider } from "@/components/form-provider";
 
 export const metadata: Metadata = {
@@ -19,8 +20,9 @@ export default function SurveyLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen items-start justify-center bg-zinc-50 px-4 py-12">
-      <div className="w-full max-w-lg rounded-xl bg-white p-8 shadow-sm">
+    <div className="flex min-h-screen flex-col items-center bg-zinc-50 px-4 py-12">
+      <Image src="/logo.svg" alt="Logo" width={160} height={40} className="mb-8 h-10" />
+      <div className="w-full max-w-lg">
         <FormProvider steps={steps}>{children}</FormProvider>
       </div>
     </div>
