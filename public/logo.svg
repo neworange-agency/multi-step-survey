@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" fill="none">
+  <path d="M4 28V16l12-10 12 10v12H20v-8h-4v8H4z" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.5"/>
+  <path d="M10 20h4v4h-4z" fill="white"/>
+  <text x="36" y="28" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#18181B">NVM Survey</text>
+</svg>
